@@ -14,6 +14,9 @@ import Fail2banCard, {
 import AlertsCard from "@/components/home/AlertsCard";
 import VpsStatsHomeCards from "@/components/home/VpsStatsHomeCards";
 import PluginsCard from "@/components/wordpress/PluginsCard";
+import ConnexionsCard, {
+   WORDPRESS_CONNEXIONS_KEY,
+} from "@/components/wordpress/ConnexionsCard";
 import RefreshButton from "@/components/refresh-button";
 import { getSystemStats } from "@/app/actions/system";
 import { AGENCE_SITES_KEY } from "@/components/agence/SitesPage";
@@ -54,6 +57,7 @@ export default function Page() {
          globalMutate(SEAWEEDFS_KEY),
          globalMutate(FAIL2BAN_HOME_KEY),
          globalMutate(ALERTS_OVERVIEW_KEY),
+         globalMutate(WORDPRESS_CONNEXIONS_KEY),
       ]);
    }
 
@@ -98,6 +102,9 @@ export default function Page() {
                <PluginsCard />
             </Link>
             <div className="min-w-0">
+               <ConnexionsCard variant="home" />
+            </div>
+            <div className="min-w-0">
                <SeaweedfsCard />
             </div>
             <div className="min-w-0">
@@ -109,7 +116,7 @@ export default function Page() {
          </div>
 
          {/* Tablette / desktop */}
-         <div className="hidden md:grid gap-6 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
+         <div className="hidden md:grid gap-6 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-7">
             <AlertsCard />
             <Link href="/docker">
                <DockerCard />
@@ -118,6 +125,7 @@ export default function Page() {
             <Link href="/wordpress/plugins">
                <PluginsCard />
             </Link>
+            <ConnexionsCard variant="home" />
             <SeaweedfsCard />
             <Fail2banCard />
          </div>

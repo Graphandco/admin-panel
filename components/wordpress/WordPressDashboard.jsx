@@ -16,15 +16,20 @@ import {
    GlobeIcon,
    PackageIcon,
    ServerIcon,
+   UsersIcon,
 } from "lucide-react";
 import {
    wordpressSites,
    wordpressPlugins,
    wordpressInfo,
+   wordpressConnexions,
 } from "@/app/actions/wordpress";
 import { agenceSitesList } from "@/app/actions/agence-sites";
 import { WORDPRESS_SITES_KEY } from "@/components/wordpress/SitesRecapCard";
 import { WORDPRESS_PLUGINS_KEY } from "@/components/wordpress/PluginsCard";
+import ConnexionsCard, {
+   WORDPRESS_CONNEXIONS_KEY,
+} from "@/components/wordpress/ConnexionsCard";
 import { AGENCE_SITES_KEY } from "@/components/agence/SitesPage";
 import WordPressSitesTable from "@/components/wordpress/WordPressSitesTable";
 import { cn } from "@/lib/utils";
@@ -101,8 +106,14 @@ export default function WordPressDashboard() {
       wordpressPlugins(),
    );
    const infoSwr = useCachedSWR("wordpress-info", () => wordpressInfo());
+   const connexionsSwr = useCachedSWR(WORDPRESS_CONNEXIONS_KEY, () =>
+      wordpressConnexions(),
+   );
 
    const sites = sitesSwr.data || [];
+   const connexions = connexionsSwr.data?.connexions || [];
+   const connexionsCount =
+      connexionsSwr.data?.count ?? connexions.length;
    const plugins = pluginsSwr.data?.plugins || [];
    const summary = pluginsSwr.data?.summary;
    const updates =
@@ -122,6 +133,7 @@ export default function WordPressDashboard() {
          monSwr.mutate(),
          pluginsSwr.mutate(),
          infoSwr.mutate(),
+         connexionsSwr.mutate(),
       ]);
    }
 
@@ -144,12 +156,13 @@ export default function WordPressDashboard() {
                   sitesSwr.isValidating ||
                   monSwr.isValidating ||
                   pluginsSwr.isValidating ||
-                  infoSwr.isValidating
+                  infoSwr.isValidating ||
+                  connexionsSwr.isValidating
                }
             />
          </div>
 
-         <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
+         <div className="grid gap-4 grid-cols-2 lg:grid-cols-5">
             <MiniStat
                icon={GlobeIcon}
                iconClass="bg-[#21759b]/10 border-[#21759b]/20 text-[#21759b]"
@@ -180,6 +193,14 @@ export default function WordPressDashboard() {
                loading={pluginsSwr.isLoading}
                tone="text-amber-500"
                hint="Plugins à mettre à jour"
+            />
+            <MiniStat
+               icon={UsersIcon}
+               iconClass="bg-emerald-500/10 border-emerald-500/20 text-emerald-500"
+               label="Connectés"
+               value={connexionsSwr.isLoading ? "…" : connexionsCount}
+               loading={connexionsSwr.isLoading}
+               hint="Sessions actives sur le réseau"
             />
             <MiniStat
                icon={ServerIcon}
@@ -227,6 +248,8 @@ export default function WordPressDashboard() {
                </CardContent>
             </Card>
          ) : null}
+
+         <ConnexionsCard variant="dashboard" />
 
          <div>
             <h3 className="text-base font-semibold text-white mb-3">

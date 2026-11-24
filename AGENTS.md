@@ -93,6 +93,11 @@ UI Next.js du dashboard (prod image registry + mode `docker-compose.dev.yml`).
 - **Quoi** : remplacement du sous-titre statique par un libellé générique (`Surveillance des buckets SeaweedFS par instance`) afin de rester valide quel que soit le statut public/privé du bucket `wordpress`.
 - **Fichiers** : `components/seaweedfs/SeaweedfsPage.jsx`
 
+### 2026-11-24 — Carte « Connectés » (sessions WP multisite)
+- **Agent** : session courante
+- **Quoi** : action serveur `wordpressConnexions()` (GET `/api/wordpress/connexions`) + composant `ConnexionsCard` à deux variantes — compacte sur l'accueil (compteur + 3 dernières sessions, lien vers le dashboard WP) et détaillée sur le tableau de bord WP (liste des sessions avec site + date de connexion, super-admins, administrateurs, bandeau `sessions_error`) — plus une mini-stat « Connectés ». Clé SWR partagée `wordpress-connexions` entre accueil et dashboard. Grille accueil desktop passée en `2xl:grid-cols-7`, grille stats WP en `lg:grid-cols-5`.
+- **Fichiers** : `app/actions/wordpress.js`, `components/wordpress/ConnexionsCard.jsx`, `components/wordpress/WordPressDashboard.jsx`, `app/(home)/page.jsx`
+
 ---
 
 ## Points d’attention

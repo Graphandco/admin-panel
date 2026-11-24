@@ -93,6 +93,27 @@ export async function wordpressPlugins(options = {}) {
 }
 
 /**
+ * Sessions actives sur tout le réseau multisite (tous sites)
+ */
+export async function wordpressConnexions() {
+   try {
+      const res = await adminApiFetch("/api/wordpress/connexions");
+      const data = await parseJson(res);
+      if (!data.success) throw new Error(data.error || "Erreur API");
+      return {
+         connexions: data.connexions || [],
+         super_admins: data.super_admins || [],
+         administrators: data.administrators || [],
+         sessions_error: data.sessions_error || null,
+         count: data.count ?? (data.connexions || []).length,
+      };
+   } catch (err) {
+      console.error("wordpressConnexions:", err.message);
+      throw err;
+   }
+}
+
+/**
  * Met à jour un plugin WordPress via WP-CLI
  */
 export async function wordpressPluginUpdate(options = {}) {
