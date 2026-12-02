@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
+import SplitButton from "@/components/watermelon/split-button";
+import { Spinner } from "@/components/watermelon/spinner";
 import { useCachedSWR } from "@/hooks/use-cached-swr";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -35,7 +37,6 @@ import { cn } from "@/lib/utils";
 import {
    Loader2Icon,
    RefreshCwIcon,
-   PlusIcon,
    PencilIcon,
    Trash2Icon,
    EyeIcon,
@@ -72,6 +73,7 @@ function formatNumber(val) {
 }
 
 export function ClientsTab() {
+   const router = useRouter();
    const {
       data: clients = [],
       error: fetchError,
@@ -121,13 +123,31 @@ export function ClientsTab() {
    }
 
    const addButton = (
-      <Link
-         href="/clients/generators/nouveau-client"
-         className={cn(buttonVariants())}
-      >
-         <PlusIcon className="size-4 mr-2" />
-         Ajouter un client
-      </Link>
+      <SplitButton
+         mainButton="Ajouter…"
+         items={[
+            {
+               label: "Nouveau client",
+               onClick: () => router.push("/clients/generators/nouveau-client"),
+            },
+            {
+               label: "Devis",
+               onClick: () => router.push("/clients/generators/devis"),
+            },
+            {
+               label: "Facture",
+               onClick: () => router.push("/clients/generators/facture"),
+            },
+            {
+               label: "Contrat",
+               onClick: () => router.push("/clients/generators/contrat"),
+            },
+            {
+               label: "Site",
+               onClick: () => router.push("/clients/generators/site"),
+            },
+         ]}
+      />
    );
 
    return (
@@ -170,7 +190,7 @@ export function ClientsTab() {
             ) : (
                <Card className="mb-6 p-0 md:p-0">
                   <CardContent className="px-0">
-                     <Table>
+                      <Table>
                         <TableHeader className="bg-muted text-white">
                            <TableRow>
                               <TableHead className="pl-2">Entreprise</TableHead>
@@ -190,7 +210,7 @@ export function ClientsTab() {
                                     colSpan={6}
                                     className="text-center py-8"
                                  >
-                                    <Loader2Icon className="size-6 animate-spin mx-auto text-muted-foreground" />
+                                    <Spinner size="lg" className="mx-auto text-primary" />
                                  </TableCell>
                               </TableRow>
                            ) : clients.length === 0 ? (

@@ -31,6 +31,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { OfficialImageUpdatesSection } from "@/components/docker/OfficialImageUpdatesSection";
 import { DanglingImagesSection } from "@/components/docker/DanglingImagesSection";
+import { InlineToast } from "@/components/watermelon/inline-toast";
 import { dockerDanglingImages } from "@/app/actions/docker";
 import {
    CheckIcon,
@@ -106,7 +107,7 @@ function CopyBtn({ value, label = "Copier" }) {
          title={label}
       >
          {copied ? (
-            <CheckIcon className="size-3.5 text-green-500" />
+            <CheckIcon className="size-3.5 text-status-ok" />
          ) : (
             <CopyIcon className="size-3.5" />
          )}
@@ -349,23 +350,11 @@ export default function RegistryPage() {
    const [mounted, setMounted] = useState(false);
    const [search, setSearch] = useState("");
    const [expanded, setExpanded] = useState({});
-   const [copied, setCopied] = useState(false);
    const [busyKey, setBusyKey] = useState(null);
    const [gcRunning, setGcRunning] = useState(false);
    const [gcOutput, setGcOutput] = useState(null);
    const [gcMode, setGcMode] = useState(null); // 'dry-run' | 'run'
    const [detail, setDetail] = useState(null);
-
-   async function copyLogin() {
-      try {
-         await navigator.clipboard.writeText(LOGIN_CMD);
-         setCopied(true);
-         toast.success("Commande copiée dans le presse-papiers");
-         setTimeout(() => setCopied(false), 2000);
-      } catch {
-         toast.error("Impossible de copier la commande");
-      }
-   }
 
    async function load() {
       await mutate();
@@ -537,7 +526,7 @@ export default function RegistryPage() {
                   <p
                      className={cn(
                         "text-2xl font-semibold tabular-nums",
-                        data?.online ? "text-emerald-400" : "text-slate-400",
+                        data?.online ? "text-status-ok" : "text-slate-400",
                      )}
                   >
                      {data?.online ? "Online" : "Offline"}
@@ -822,26 +811,7 @@ export default function RegistryPage() {
                <p className="text-sm text-muted-foreground mb-2">
                   Connexion au registry
                </p>
-               <div className="flex items-center gap-2 rounded-md border border-border/60 bg-muted/30 px-3 py-2">
-                  <code className="flex-1 text-xs sm:text-sm font-mono break-all">
-                     {LOGIN_CMD}
-                  </code>
-                  <button
-                     type="button"
-                     onClick={copyLogin}
-                     className={cn(
-                        buttonVariants({ variant: "ghost", size: "icon" }),
-                        "shrink-0 h-8 w-8",
-                     )}
-                     title={copied ? "Copié !" : "Copier"}
-                  >
-                     {copied ? (
-                        <CheckIcon className="size-4 text-green-500" />
-                     ) : (
-                        <CopyIcon className="size-4" />
-                     )}
-                  </button>
-               </div>
+               <InlineToast code={LOGIN_CMD} className="w-full" />
             </CardContent>
          </Card>
 

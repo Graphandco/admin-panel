@@ -38,7 +38,7 @@ function statusBadge(status, daysLeft) {
       );
    }
    return (
-      <Badge variant="default" className="bg-emerald-600/80">
+      <Badge variant="default" className="bg-status-ok/80">
          {daysLeft} j
       </Badge>
    );
@@ -106,7 +106,7 @@ export default function CaddySslPage() {
                         </CardTitle>
                      </CardHeader>
                      <CardContent>
-                        <p className="text-2xl font-semibold text-emerald-400 tabular-nums">
+                        <p className="text-2xl font-semibold text-status-ok tabular-nums">
                            {data.summary?.ok ?? 0}
                         </p>
                      </CardContent>

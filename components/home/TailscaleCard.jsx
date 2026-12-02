@@ -86,7 +86,7 @@ export default function TailscaleCard() {
                      "Chargement..."
                   ) : (
                      <>
-                        <span className="text-green-600 dark:text-green-400 font-medium">
+                        <span className="text-status-ok font-medium">
                            {connected}
                         </span>{" "}
                         connectés ·{" "}

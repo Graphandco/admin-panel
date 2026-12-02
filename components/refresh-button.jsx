@@ -34,7 +34,7 @@ export default function RefreshButton({
          aria-label={title}
          className={cn(
             buttonVariants({ size: "icon" }),
-            "bg-green-500/30 text-green-600 shadow-none hover:bg-green-500/45 hover:text-green-600 dark:text-green-400 dark:hover:text-green-400",
+            "bg-status-ok/30 text-status-ok shadow-none hover:bg-status-ok/45 hover:text-status-ok dark:hover:text-status-ok",
             className,
          )}
       >

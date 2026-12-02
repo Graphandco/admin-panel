@@ -30,6 +30,7 @@ import {
    wordpressPluginUpdate,
 } from "@/app/actions/wordpress";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsList, TabsTrigger } from "@/components/watermelon/tabs";
 import { cn } from "@/lib/utils";
 import {
    mutateUpdateCounts,
@@ -40,7 +41,7 @@ import { WORDPRESS_PLUGINS_KEY } from "@/components/wordpress/PluginsCard";
 function StatusBadge({ plugin }) {
    if (plugin.active) {
       return (
-         <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-500/20 text-green-600 dark:text-green-400">
+         <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-status-ok/20 text-status-ok">
             Actif
             {plugin.active_count > 0 ? ` · ${plugin.active_count}` : ""}
          </span>
@@ -225,11 +226,11 @@ export default function PluginsTab() {
             />
             <MiniStat
                icon={PowerIcon}
-               iconClass="bg-green-500/10 border-green-500/20 text-green-500"
+               iconClass="bg-status-ok/10 border-status-ok/20 text-status-ok"
                label="Actives"
                value={summary.active}
                loading={loading}
-               tone="text-green-500"
+               tone="text-status-ok"
             />
             <MiniStat
                icon={ArrowUpCircle}
@@ -241,28 +242,20 @@ export default function PluginsTab() {
             />
          </div>
 
-         <div className="flex flex-wrap gap-2">
-            {[
-               { id: "updates", label: "À mettre à jour" },
-               { id: "active", label: "Actives" },
-               { id: "inactive", label: "Inactives" },
-               { id: "all", label: "Toutes" },
-            ].map((f) => (
-               <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => setFilter(f.id)}
-                  className={cn(
-                     "px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors",
-                     filter === f.id
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-muted/50 text-muted-foreground hover:bg-muted",
-                  )}
-               >
-                  {f.label}
-               </button>
-            ))}
-         </div>
+         <Tabs value={filter} onValueChange={setFilter}>
+            <TabsList>
+               {[
+                  { id: "updates", label: "À mettre à jour" },
+                  { id: "active", label: "Actives" },
+                  { id: "inactive", label: "Inactives" },
+                  { id: "all", label: "Toutes" },
+               ].map((f) => (
+                  <TabsTrigger key={f.id} value={f.id}>
+                     {f.label}
+                  </TabsTrigger>
+               ))}
+            </TabsList>
+         </Tabs>
 
          <Card className="p-0 md:p-0">
             <CardContent className="px-0">

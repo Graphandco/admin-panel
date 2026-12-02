@@ -39,7 +39,7 @@ export default function AlertsCard() {
                {isLoading && !data?.checkedAt ? (
                   <Loader2Icon className="size-5 animate-spin text-muted-foreground" />
                ) : total === 0 ? (
-                  <div className="flex items-center gap-2 text-emerald-400">
+                  <div className="flex items-center gap-2 text-status-ok">
                      <CheckCircle2Icon className="size-4 shrink-0" />
                      <span className="text-xs md:text-sm">Tout OK</span>
                   </div>

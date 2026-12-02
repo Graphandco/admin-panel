@@ -9,8 +9,10 @@ import {
    CardContent,
    CardFooter,
 } from "@/components/ui/card";
-import { Container, Loader2Icon, RefreshCwIcon } from "lucide-react";
+import { Container, RefreshCwIcon } from "lucide-react";
 import { dockerPs } from "@/app/actions/docker";
+import { Progress } from "@/components/watermelon/progress";
+import { Spinner } from "@/components/watermelon/spinner";
 import { cn } from "@/lib/utils";
 
 function getContainerName(names) {
@@ -71,7 +73,7 @@ export default function DockerCard() {
             </CardTitle>
             <CardAction>
                {loading ? (
-                  <Loader2Icon className="size-5 md:size-6 animate-spin text-muted-foreground" />
+                  <Spinner size="sm" className="text-muted-foreground" />
                ) : (
                   <span className="text-xl md:text-2xl font-bold tabular-nums">
                      {total}
@@ -79,15 +81,20 @@ export default function DockerCard() {
                )}
             </CardAction>
          </CardHeader>
-         <CardContent className="space-y-1">
+         <CardContent className="space-y-2">
             <p className="text-muted-foreground text-xs md:text-sm">
-               <span className="text-green-600 dark:text-green-400 font-medium">
+               <span className="text-status-ok font-medium">
                   {running}
                </span>{" "}
                actifs ·{" "}
                <span className="text-slate-500 font-medium">{stopped}</span>{" "}
                inactifs
             </p>
+            <Progress
+               value={total > 0 ? (running / total) * 100 : 0}
+               className="h-1.5"
+               aria-label="Part de conteneurs actifs"
+            />
          </CardContent>
          {stoppedContainers.length > 0 && (
             <CardFooter

@@ -64,7 +64,7 @@ export default function SitesCard() {
                <CardTitle className="flex items-center gap-1.5 md:gap-2 min-w-0">
                   <Globe
                      size={32}
-                     className="size-8 md:size-8 shrink-0 text-emerald-500 p-1.5 md:p-2 bg-emerald-500/10 border border-emerald-500/20 rounded-md md:mr-2"
+                     className="size-8 md:size-8 shrink-0 text-status-ok p-1.5 md:p-2 bg-status-ok/10 border border-status-ok/20 rounded-md md:mr-2"
                   />
                   <span className="text-sm md:text-lg font-medium text-white truncate">
                      Sites
@@ -86,7 +86,7 @@ export default function SitesCard() {
                      "Chargement..."
                   ) : (
                      <>
-                        <span className="text-green-600 dark:text-green-400 font-medium">
+                        <span className="text-status-ok font-medium">
                            {up}
                         </span>{" "}
                         en ligne ·{" "}

@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { RevealingCards } from "@/components/watermelon/revealing-cards";
+import { Spinner } from "@/components/watermelon/spinner";
+import { Alert, AlertDescription, AlertTitle } from "@/components/watermelon/alert";
 import { useCachedSWR } from "@/hooks/use-cached-swr";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -17,11 +21,9 @@ import { cn } from "@/lib/utils";
 import {
    AlertTriangleIcon,
    CheckCircle2Icon,
-   Container,
    ExternalLinkIcon,
    GlobeIcon,
    Loader2Icon,
-   ServerIcon,
    ShieldAlertIcon,
 } from "lucide-react";
 
@@ -39,52 +41,7 @@ function formatSince(iso) {
    }
 }
 
-function typeIcon(type) {
-   if (type === "docker") return Container;
-   if (type === "vps") return ServerIcon;
-   return GlobeIcon;
-}
 
-function AlertRow({ item }) {
-   const Icon = typeIcon(item.type);
-   const isCritical = item.severity === "critical";
-
-   return (
-      <div
-         className={cn(
-            "flex flex-wrap items-start justify-between gap-3 rounded-lg border px-4 py-3",
-            isCritical
-               ? "border-red-500/30 bg-red-500/5"
-               : "border-amber-500/30 bg-amber-500/5",
-         )}
-      >
-         <div className="flex min-w-0 items-start gap-3">
-            <Icon
-               className={cn(
-                  "size-5 shrink-0 mt-0.5",
-                  isCritical ? "text-red-400" : "text-amber-400",
-               )}
-            />
-            <div className="min-w-0">
-               <p className="font-medium text-white">{item.title}</p>
-               <p className="text-sm text-muted-foreground mt-0.5">
-                  {item.message}
-               </p>
-               <p className="text-xs text-muted-foreground mt-1">
-                  Depuis {formatSince(item.since)}
-               </p>
-            </div>
-         </div>
-         <Link
-            href={item.href}
-            className="inline-flex items-center gap-1 text-sm text-emerald-400 hover:text-emerald-300 hover:underline shrink-0"
-         >
-            Voir
-            <ExternalLinkIcon className="size-3.5" />
-         </Link>
-      </div>
-   );
-}
 
 function SummaryCard({ label, value, tone = "default" }) {
    const toneClass =
@@ -109,6 +66,7 @@ function SummaryCard({ label, value, tone = "default" }) {
 }
 
 export default function AlertsPage() {
+   const router = useRouter();
    const {
       data,
       error: fetchError,
@@ -173,11 +131,10 @@ export default function AlertsPage() {
          </header>
 
          {error ? (
-            <Card>
-               <CardContent className="py-6 text-destructive text-sm">
-                  {error}
-               </CardContent>
-            </Card>
+            <Alert variant="destructive">
+               <AlertTitle>Erreur de chargement</AlertTitle>
+               <AlertDescription>{error}</AlertDescription>
+            </Alert>
          ) : null}
 
          <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">
@@ -205,12 +162,12 @@ export default function AlertsPage() {
 
          {isLoading && !data ? (
             <div className="flex justify-center py-16">
-               <Loader2Icon className="size-8 animate-spin text-muted-foreground" />
+               <Spinner size="xl" className="text-primary" />
             </div>
          ) : items.length === 0 ? (
             <Card>
                <CardContent className="py-12 text-center">
-                  <CheckCircle2Icon className="size-10 text-emerald-400 mx-auto mb-3" />
+                  <CheckCircle2Icon className="size-10 text-status-ok mx-auto mb-3" />
                   <p className="font-medium text-white">Aucune alerte active</p>
                   <p className="text-sm text-muted-foreground mt-1">
                      Tout semble en ordre. Les alertes Telegram continuent de
@@ -237,10 +194,26 @@ export default function AlertsPage() {
                      ) : null}
                   </div>
                </CardHeader>
-               <CardContent className="grid gap-3">
-                  {items.map((item) => (
-                     <AlertRow key={item.id} item={item} />
-                  ))}
+               <CardContent>
+                  <p className="text-xs text-muted-foreground mb-4">
+                     Glissez une carte pour la faire passer derrière la pile —
+                     le bouton « Voir » ouvre la page concernée.
+                  </p>
+                  <RevealingCards
+                     actionLabel="Voir"
+                     onAction={(card) => card.href && router.push(card.href)}
+                     cards={items.map((item) => ({
+                        id: item.id,
+                        label: item.title,
+                        date: item.message,
+                        amount: `Depuis ${formatSince(item.since)}`,
+                        accentColor:
+                           item.severity === "critical"
+                              ? "var(--status-critical)"
+                              : "var(--status-warning)",
+                        href: item.href,
+                     }))}
+                  />
                </CardContent>
             </Card>
          )}
@@ -252,7 +225,7 @@ export default function AlertsPage() {
                {summary.vpsAlerts > 1 ? "s" : ""} au-dessus du seuil —{" "}
                <Link
                   href="/vps/stats"
-                  className="text-emerald-400 hover:underline"
+                  className="text-status-ok hover:underline"
                >
                   voir les stats
                </Link>

@@ -342,7 +342,7 @@ export default function SystemePage() {
                               </div>
                               <div className="h-2 rounded-full bg-muted overflow-hidden">
                                  <div
-                                    className="h-full bg-emerald-500"
+                                    className="h-full bg-status-ok"
                                     style={{
                                        width: `${Math.min(100, stats?.disk?.percent || 0)}%`,
                                     }}

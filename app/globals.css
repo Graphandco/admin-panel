@@ -3,7 +3,8 @@
 @import "shadcn/tailwind.css";
 @plugin "@tailwindcss/typography";
 
-@custom-variant dark (&:is(.dark *));
+/* Panel dark-only : la variante dark: s'applique toujours (html n'a pas la classe .dark) */
+@custom-variant dark (&);
 
 @theme inline {
    --color-background: var(--background);
@@ -40,6 +41,9 @@
    --color-card-foreground: var(--card-foreground);
    --color-card: var(--card);
    --color-white: hsl(0deg 0% 90%);
+   --color-status-ok: var(--status-ok);
+   --color-status-warning: var(--status-warning);
+   --color-status-critical: var(--status-critical);
    --radius-sm: calc(var(--radius) - 4px);
    --radius-md: calc(var(--radius) - 2px);
    --radius-lg: var(--radius);
@@ -93,6 +97,11 @@
    --sidebar-accent-foreground: var(--background);
    --sidebar-border: oklch(1 0 0 / 10%);
    --sidebar-ring: oklch(0.551 0.027 264.364);
+
+   /* Statuts sémantiques — seuils alignés sur les charts (semi-gauge : #22c55e / #f59e0b / #ef4444) */
+   --status-ok: #22c55e;
+   --status-warning: #f59e0b;
+   --status-critical: #ef4444;
 }
 
 /* Fond partagé body + sidebar — calques Aura fixes (Glass Moonstone) */

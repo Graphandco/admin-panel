@@ -216,7 +216,7 @@ export function DanglingImagesSection() {
                                        {img.canDelete ? (
                                           <Badge
                                              variant="outline"
-                                             className="gap-1 border-emerald-500/40 text-emerald-400"
+                                             className="gap-1 border-status-ok/40 text-status-ok"
                                           >
                                              <CheckCircle2Icon className="size-3" />
                                              Libre

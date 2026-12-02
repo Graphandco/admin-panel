@@ -196,7 +196,7 @@ export default function WordPressDashboard() {
             />
             <MiniStat
                icon={UsersIcon}
-               iconClass="bg-emerald-500/10 border-emerald-500/20 text-emerald-500"
+               iconClass="bg-status-ok/10 border-status-ok/20 text-status-ok"
                label="Connectés"
                value={connexionsSwr.isLoading ? "…" : connexionsCount}
                loading={connexionsSwr.isLoading}

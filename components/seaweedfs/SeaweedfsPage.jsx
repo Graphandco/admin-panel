@@ -67,7 +67,7 @@ function StatusDot({ ok }) {
       <span
          className={cn(
             "inline-block size-2 rounded-full shrink-0",
-            ok ? "bg-emerald-400" : "bg-red-400",
+            ok ? "bg-status-ok" : "bg-red-400",
          )}
       />
    );
@@ -88,7 +88,7 @@ function AccessBadge({ access }) {
                : ok
                  ? isPublic
                     ? "border-sky-500/40 text-sky-300"
-                    : "border-emerald-500/40 text-emerald-300"
+                    : "border-status-ok/40 text-status-ok"
                  : "border-amber-500/50 text-amber-300",
          )}
          title={access.label}
@@ -168,7 +168,7 @@ function InstanceCard({ instance, quickLinks = [] }) {
                </CardTitle>
                <div className="flex flex-wrap items-center gap-2">
                   {instance.healthy ? (
-                     <Badge className="bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/20 gap-1">
+                     <Badge className="bg-status-ok/20 text-status-ok hover:bg-status-ok/20 gap-1">
                         <CheckCircle2Icon className="size-3" />
                         Joignable
                      </Badge>
@@ -181,7 +181,7 @@ function InstanceCard({ instance, quickLinks = [] }) {
                   {instance.accessOk ? (
                      <Badge
                         variant="outline"
-                        className="border-emerald-500/40 text-emerald-300 gap-1"
+                        className="border-status-ok/40 text-status-ok gap-1"
                      >
                         <ShieldCheckIcon className="size-3" />
                         Accès conforme
@@ -242,7 +242,7 @@ function InstanceCard({ instance, quickLinks = [] }) {
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-sm text-emerald-400 hover:text-emerald-300 hover:underline"
+                        className="inline-flex items-center gap-1 text-sm text-status-ok hover:text-status-ok/80 hover:underline"
                      >
                         <ExternalLinkIcon className="size-3.5 shrink-0" />
                         {quickLinkLabel(link.name)}

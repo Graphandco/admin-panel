@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Badge } from "@/components/ui/badge";
 import {
    Select,
    SelectContent,
@@ -17,6 +16,12 @@ import {
    SelectValue,
 } from "@/components/ui/select";
 import { getLogSources, checkLogErrors } from "@/app/actions/logs";
+import { ContinuousTabs } from "@/components/watermelon/continuous-tabs";
+import { ToggleGroup, ToggleGroupItem } from "@/components/watermelon/toggle-group";
+import { Toggle } from "@/components/watermelon/toggle";
+import { StatusIndicator } from "@/components/watermelon/status-indicator";
+import { Spinner } from "@/components/watermelon/spinner";
+import { Alert, AlertDescription, AlertTitle } from "@/components/watermelon/alert";
 import {
    formatLogLine,
    logLineClassName,
@@ -453,43 +458,29 @@ export default function LogsHubPage() {
          </header>
 
          {sourcesError && (
-            <Card>
-               <CardContent className="py-4 text-destructive">
-                  {sourcesError}
-               </CardContent>
-            </Card>
+            <Alert variant="destructive">
+               <AlertTitle>Erreur de chargement des sources</AlertTitle>
+               <AlertDescription>{sourcesError}</AlertDescription>
+            </Alert>
          )}
 
-         <div className="flex flex-wrap gap-1 rounded-lg border border-border/60 p-1 w-fit">
-            {[
+         <ContinuousTabs
+            compact
+            value={tab}
+            onChange={(id) => {
+               stopStream();
+               setTab(id);
+               if (id === "caddy") {
+                  selectCaddyFile(caddyId || "access.log");
+               } else if (dockerId) {
+                  selectDockerContainer(dockerId);
+               }
+            }}
+            tabs={[
                { id: "docker", label: "Docker" },
                { id: "caddy", label: "Caddy" },
-            ].map((t) => (
-               <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => {
-                     stopStream();
-                     setTab(t.id);
-                     if (t.id === "caddy") {
-                        selectCaddyFile(caddyId || "access.log");
-                     } else if (dockerId) {
-                        selectDockerContainer(dockerId);
-                     } else {
-                        setTab("docker");
-                     }
-                  }}
-                  className={cn(
-                     "px-3 py-1.5 rounded-md text-sm font-medium transition-colors",
-                     tab === t.id
-                        ? "bg-muted text-foreground"
-                        : "text-muted-foreground hover:text-foreground",
-                  )}
-               >
-                  {t.label}
-               </button>
-            ))}
-         </div>
+            ]}
+         />
 
          <Card>
             <CardContent className="pt-4 space-y-4">
@@ -546,21 +537,19 @@ export default function LogsHubPage() {
 
                   <div className="space-y-1.5">
                      <Label>Lignes</Label>
-                     <Select
+                     <ToggleGroup
+                        type="single"
+                        variant="outline"
+                        size="sm"
                         value={String(tail)}
-                        onValueChange={(v) => setTail(Number(v))}
+                        onValueChange={(v) => v && setTail(Number(v))}
                      >
-                        <SelectTrigger className="w-[100px]">
-                           <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                           {TAIL_OPTIONS.map((n) => (
-                              <SelectItem key={n} value={String(n)}>
-                                 {n}
-                              </SelectItem>
-                           ))}
-                        </SelectContent>
-                     </Select>
+                        {TAIL_OPTIONS.map((n) => (
+                           <ToggleGroupItem key={n} value={String(n)}>
+                              {n}
+                           </ToggleGroupItem>
+                        ))}
+                     </ToggleGroup>
                   </div>
 
                   {tab === "docker" && (
@@ -633,13 +622,15 @@ export default function LogsHubPage() {
                   >
                      Filtrer
                   </Button>
-                  <Button
+                  <Toggle
                      size="sm"
-                     variant={errorsOnly ? "default" : "outline"}
-                     onClick={() => setErrorsOnly((v) => !v)}
+                     variant="outline"
+                     pressed={errorsOnly}
+                     onPressedChange={setErrorsOnly}
+                     className="data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:border-primary"
                   >
                      Erreurs / warn
-                  </Button>
+                  </Toggle>
                   <Button
                      size="sm"
                      variant="outline"
@@ -685,16 +676,13 @@ export default function LogsHubPage() {
 
                <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                   {streamStatus === "live" && (
-                     <Badge className="bg-emerald-600/80 gap-1">
-                        <span className="size-1.5 rounded-full bg-white animate-pulse" />
-                        Live
-                     </Badge>
+                     <StatusIndicator state="active" size="sm" label="Live" />
                   )}
                   {streamStatus === "error" && (
-                     <Badge variant="destructive">Stream erreur</Badge>
+                     <StatusIndicator state="down" size="sm" label="Stream erreur" />
                   )}
                   {streamStatus === "ended" && (
-                     <Badge variant="secondary">Stream terminé</Badge>
+                     <StatusIndicator state="idle" size="sm" label="Stream terminé" />
                   )}
                   {stats && (
                      <span>
@@ -723,7 +711,7 @@ export default function LogsHubPage() {
                >
                   {loading && !lines.length ? (
                      <div className="flex items-center justify-center py-16 text-muted-foreground">
-                        <Loader2Icon className="size-6 animate-spin" />
+                        <Spinner size="lg" className="text-primary" />
                      </div>
                   ) : displayedLines.length === 0 ? (
                      <p className="p-6 text-center text-muted-foreground">

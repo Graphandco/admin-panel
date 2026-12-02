@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
+import { Button, ShimmerButton } from "@/components/ui/button";
+import { Checkbox } from "@/components/watermelon/checkbox";
 import { DatePicker } from "@/components/clients/DatePicker";
 import { cn } from "@/lib/utils";
 import { Loader2Icon } from "lucide-react";
@@ -179,16 +180,16 @@ export function ClientForm({ client, mode, onSubmit, onCancel, saving }) {
             </div>
          </div>
          <div className="flex items-center gap-2">
-            <input
-               type="checkbox"
+            <Checkbox
                id="invoice"
                checked={form.invoice}
-               onChange={(e) =>
-                  setForm((f) => ({ ...f, invoice: e.target.checked }))
+               onCheckedChange={(checked) =>
+                  setForm((f) => ({ ...f, invoice: checked === true }))
                }
-               className="size-4 rounded border"
             />
-            <Label htmlFor="invoice">Facture</Label>
+            <Label htmlFor="invoice" className="cursor-pointer">
+               Facture
+            </Label>
          </div>
          <div className="flex gap-2 pt-2">
             <Button
@@ -199,9 +200,9 @@ export function ClientForm({ client, mode, onSubmit, onCancel, saving }) {
             >
                Annuler
             </Button>
-            <Button type="submit" disabled={saving} className="cursor-pointer">
+            <ShimmerButton type="submit" disabled={saving} className="cursor-pointer">
                {mode === "edit" ? "Enregistrer" : "Créer"}
-            </Button>
+            </ShimmerButton>
          </div>
       </form>
    );

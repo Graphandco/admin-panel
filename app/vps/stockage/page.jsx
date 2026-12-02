@@ -29,7 +29,7 @@ function formatDate(iso) {
 function UsageBar({ percent }) {
    const p = Math.min(100, Math.max(0, percent || 0));
    const color =
-      p >= 90 ? "bg-red-500" : p >= 75 ? "bg-amber-500" : "bg-emerald-500";
+      p >= 90 ? "bg-red-500" : p >= 75 ? "bg-amber-500" : "bg-status-ok";
    return (
       <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
          <div className={`h-full ${color}`} style={{ width: `${p}%` }} />

@@ -8,6 +8,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { ContinuousTabs } from "@/components/watermelon/continuous-tabs";
+import { ToggleGroup, ToggleGroupItem } from "@/components/watermelon/toggle-group";
+import { Pagination } from "@/components/watermelon/pagination";
+import { Spinner } from "@/components/watermelon/spinner";
+import { Alert, AlertDescription, AlertTitle } from "@/components/watermelon/alert";
 import {
    Table,
    TableBody,
@@ -22,7 +27,6 @@ import {
    ChevronDownIcon,
    ChevronRightIcon,
    HistoryIcon,
-   Loader2Icon,
    SearchIcon,
    XCircleIcon,
 } from "lucide-react";
@@ -193,49 +197,51 @@ export default function ActivityPage() {
                      Filtrer
                   </Button>
                </form>
-               <div className="flex flex-wrap gap-1">
-                  {filterCategories.map((c) => (
-                     <Button
-                        key={c}
-                        type="button"
-                        size="sm"
-                        variant={category === c ? "secondary" : "ghost"}
-                        onClick={() => {
-                           setCategory(c);
-                           setOffset(0);
-                        }}
-                     >
-                        {c === "all" ? "Tous" : categoryLabel(c)}
-                     </Button>
-                  ))}
-               </div>
-               <div className="flex gap-1">
+               <ContinuousTabs
+                  compact
+                  value={category}
+                  onChange={(c) => {
+                     setCategory(c);
+                     setOffset(0);
+                  }}
+                  tabs={filterCategories.map((c) => ({
+                     id: c,
+                     label: c === "all" ? "Tous" : categoryLabel(c),
+                  }))}
+               />
+               <ToggleGroup
+                  type="single"
+                  variant="outline"
+                  size="sm"
+                  value={status}
+                  onValueChange={(v) => {
+                     if (!v) return;
+                     setStatus(v);
+                     setOffset(0);
+                  }}
+               >
                   {[
                      { id: "all", label: "Tous statuts" },
                      { id: "success", label: "Succès" },
                      { id: "error", label: "Erreurs" },
                   ].map((s) => (
-                     <Button
-                        key={s.id}
-                        type="button"
-                        size="sm"
-                        variant={status === s.id ? "secondary" : "ghost"}
-                        onClick={() => {
-                           setStatus(s.id);
-                           setOffset(0);
-                        }}
-                     >
+                     <ToggleGroupItem key={s.id} value={s.id}>
                         {s.label}
-                     </Button>
+                     </ToggleGroupItem>
                   ))}
-               </div>
+               </ToggleGroup>
             </CardHeader>
             <CardContent className="px-0 pb-0">
                {error ? (
-                  <p className="px-4 py-6 text-sm text-destructive">{error}</p>
+                  <div className="px-4 py-4">
+                     <Alert variant="destructive">
+                        <AlertTitle>Erreur de chargement</AlertTitle>
+                        <AlertDescription>{error}</AlertDescription>
+                     </Alert>
+                  </div>
                ) : loading ? (
                   <div className="flex justify-center py-12">
-                     <Loader2Icon className="size-6 animate-spin text-muted-foreground" />
+                     <Spinner size="lg" className="text-primary" />
                   </div>
                ) : actions.length === 0 ? (
                   <p className="px-4 py-10 text-sm text-center text-muted-foreground">
@@ -323,7 +329,7 @@ export default function ActivityPage() {
                                        ) : (
                                           <Badge
                                              variant="outline"
-                                             className="gap-1 border-emerald-500/40 text-emerald-400"
+                                             className="gap-1 border-status-ok/40 text-status-ok"
                                           >
                                              <CheckCircle2Icon className="size-3" />
                                              OK
@@ -387,30 +393,15 @@ export default function ActivityPage() {
                )}
 
                {total > limit ? (
-                  <div className="flex items-center justify-between gap-2 px-4 py-3 border-t border-border">
+                  <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-t border-border">
                      <p className="text-xs text-muted-foreground">
                         {offset + 1}–{Math.min(offset + limit, total)} / {total}
                      </p>
-                     <div className="flex gap-2">
-                        <Button
-                           size="sm"
-                           variant="outline"
-                           disabled={offset === 0 || loading}
-                           onClick={() =>
-                              setOffset(Math.max(0, offset - limit))
-                           }
-                        >
-                           Précédent
-                        </Button>
-                        <Button
-                           size="sm"
-                           variant="outline"
-                           disabled={offset + limit >= total || loading}
-                           onClick={() => setOffset(offset + limit)}
-                        >
-                           Suivant
-                        </Button>
-                     </div>
+                     <Pagination
+                        totalPages={Math.ceil(total / limit)}
+                        value={Math.floor(offset / limit) + 1}
+                        onChange={(page) => setOffset((page - 1) * limit)}
+                     />
                   </div>
                ) : null}
             </CardContent>

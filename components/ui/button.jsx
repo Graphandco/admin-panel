@@ -58,4 +58,25 @@ function Button({
    );
 }
 
-export { Button, buttonVariants };
+/**
+ * Variante animée (Watermelon `shimmer-button-base`) : balayage lumineux au survol.
+ * Le balayage est coupé si prefers-reduced-motion (variantes motion-safe).
+ */
+function ShimmerButton({ className, children, ...props }) {
+   return (
+      <Button
+         className={cn("group relative overflow-hidden", className)}
+         {...props}
+      >
+         <span className="relative z-10 inline-flex items-center gap-2">
+            {children}
+         </span>
+         <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 -translate-x-full rtl:translate-x-full bg-linear-to-r from-transparent via-white/20 to-transparent motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:group-hover:translate-x-full rtl:motion-safe:group-hover:-translate-x-full"
+         />
+      </Button>
+   );
+}
+
+export { Button, ShimmerButton, buttonVariants };

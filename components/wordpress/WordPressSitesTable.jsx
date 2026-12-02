@@ -68,7 +68,7 @@ function StateBadge({ state, status }) {
    const cfg = {
       up: {
          label: status ?? "OK",
-         className: "bg-green-500/20 text-green-600 dark:text-green-400",
+         className: "bg-status-ok/20 text-status-ok",
          Icon: CheckIcon,
       },
       slow: {

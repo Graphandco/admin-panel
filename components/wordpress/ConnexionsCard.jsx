@@ -17,6 +17,10 @@ import {
    UserCogIcon,
    GlobeIcon,
 } from "lucide-react";
+import {
+   Avatar,
+   AvatarFallback,
+} from "@/components/watermelon/avatar";
 import { wordpressConnexions } from "@/app/actions/wordpress";
 
 export const WORDPRESS_CONNEXIONS_KEY = "wordpress-connexions";
@@ -31,11 +35,30 @@ function formatLogin(iso) {
    });
 }
 
+function initials(name) {
+   return (
+      String(name || "?")
+         .trim()
+         .split(/[\s._-]+/)
+         .filter(Boolean)
+         .slice(0, 2)
+         .map((part) => part[0].toUpperCase())
+         .join("") || "?"
+   );
+}
+
 function SessionLine({ c, compact = false }) {
    return (
       <div className="flex items-center justify-between gap-3 min-w-0">
-         <span className="text-xs md:text-sm font-medium text-white truncate">
-            {c.user}
+         <span className="flex items-center gap-2 min-w-0">
+            <Avatar className="size-6 shrink-0 border border-border/60">
+               <AvatarFallback className="text-[10px] font-semibold text-foreground">
+                  {initials(c.user)}
+               </AvatarFallback>
+            </Avatar>
+            <span className="text-xs md:text-sm font-medium text-white truncate">
+               {c.user}
+            </span>
          </span>
          <span className="text-xs text-muted-foreground truncate shrink-0">
             {c.site_name ? (
@@ -102,8 +125,8 @@ export default function ConnexionsCard({ variant = "home" }) {
    }
 
    const icon = (
-      <div className="size-8 shrink-0 p-1.5 md:p-2 bg-emerald-500/10 border border-emerald-500/20 rounded-md flex items-center justify-center md:mr-2">
-         <UsersIcon className="size-5 text-emerald-500 opacity-90" />
+      <div className="size-8 shrink-0 p-1.5 md:p-2 bg-status-ok/10 border border-status-ok/20 rounded-md flex items-center justify-center md:mr-2">
+         <UsersIcon className="size-5 text-status-ok opacity-90" />
       </div>
    );
 

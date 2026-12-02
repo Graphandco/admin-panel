@@ -113,7 +113,7 @@ export default function SeaweedfsCard() {
                            <span
                               className={cn(
                                  "size-1.5 rounded-full shrink-0",
-                                 b.ok ? "bg-emerald-400" : "bg-red-400",
+                                 b.ok ? "bg-status-ok" : "bg-red-400",
                               )}
                            />
                            <span className="text-white/90 truncate">

@@ -15,7 +15,12 @@ import {
    Tooltip,
    TooltipTrigger,
    TooltipContent,
-} from "@/components/ui/tooltip";
+} from "@/components/watermelon/tooltip";
+import {
+   HoverCard,
+   HoverCardTrigger,
+   HoverCardContent,
+} from "@/components/watermelon/hover-card";
 import { cn } from "@/lib/utils";
 import {
    RefreshCwIcon,
@@ -34,21 +39,23 @@ function CopyIpButton({ ip }) {
       setTimeout(() => setCopied(false), 2000);
    };
    return (
-      <Tooltip open={copied}>
-         <TooltipTrigger
-            render={
-               <button
-                  type="button"
-                  onClick={handleCopy}
-                  className={cn(
-                     buttonVariants({ variant: "ghost", size: "icon" }),
-                     "h-7 w-7 hover:text-primary cursor-pointer",
-                  )}
-               >
+      <Tooltip>
+         <TooltipTrigger asChild>
+            <button
+               type="button"
+               onClick={handleCopy}
+               className={cn(
+                  buttonVariants({ variant: "ghost", size: "icon" }),
+                  "h-7 w-7 hover:text-primary cursor-pointer",
+               )}
+            >
+               {copied ? (
+                  <CheckIcon className="size-3.5 text-status-ok" />
+               ) : (
                   <CopyIcon className="size-3.5" />
-               </button>
-            }
-         />
+               )}
+            </button>
+         </TooltipTrigger>
          <TooltipContent side="top">
             {copied ? "Copié !" : "Copier l'IP"}
          </TooltipContent>
@@ -96,13 +103,23 @@ function getDeviceDisplayName(device, tailnet) {
    return fullName.slice(0, -(tailnet.length + 1)); // retire .tailnet
 }
 
-function StatusBadge({ active }) {
-   return (
+function formatDateTime(value) {
+   if (!value) return "—";
+   const ts =
+      typeof value === "string" ? new Date(value) : new Date(value * 1000);
+   if (Number.isNaN(ts.getTime())) return String(value);
+   return ts.toLocaleString("fr-FR", {
+      dateStyle: "short",
+      timeStyle: "short",
+   });
+}
+
+function StatusBadge({ active }) {   return (
       <span
          className={cn(
             "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium",
             active
-               ? "bg-green-500/20 text-green-600 dark:text-green-400"
+               ? "bg-status-ok/20 text-status-ok"
                : "bg-slate-500/20 text-slate-600 dark:text-slate-400",
          )}
       >
@@ -177,7 +194,57 @@ export function DevicesTab({ devices = [], tailnet, loading, error, onRefresh })
                            return (
                               <TableRow key={device.id}>
                                  <TableCell className="font-medium text-sm">
-                                    <span className="pl-2">{displayName}</span>
+                                    <HoverCard>
+                                       <HoverCardTrigger asChild>
+                                          <span className="pl-2 cursor-help underline decoration-border decoration-dotted underline-offset-4">
+                                             {displayName}
+                                          </span>
+                                       </HoverCardTrigger>
+                                       <HoverCardContent
+                                          align="start"
+                                          className="w-72"
+                                       >
+                                          <p className="text-sm font-semibold text-foreground">
+                                             {device.name || displayName}
+                                          </p>
+                                          <dl className="mt-2 space-y-1 text-xs text-muted-foreground">
+                                             <div className="flex justify-between gap-3">
+                                                <dt>Système</dt>
+                                                <dd className="text-foreground">
+                                                   {device.os || "—"}
+                                                </dd>
+                                             </div>
+                                             <div className="flex justify-between gap-3">
+                                                <dt>Client</dt>
+                                                <dd className="text-foreground">
+                                                   {device.clientVersion || "—"}
+                                                </dd>
+                                             </div>
+                                             <div className="flex justify-between gap-3">
+                                                <dt>IP</dt>
+                                                <dd className="text-foreground">
+                                                   {getDeviceIp(device)}
+                                                </dd>
+                                             </div>
+                                             <div className="flex justify-between gap-3">
+                                                <dt>Ajouté le</dt>
+                                                <dd className="text-foreground">
+                                                   {formatDateTime(
+                                                      device.created,
+                                                   )}
+                                                </dd>
+                                             </div>
+                                             <div className="flex justify-between gap-3">
+                                                <dt>Dernière activité</dt>
+                                                <dd className="text-foreground">
+                                                   {formatDateTime(
+                                                      device.lastSeen,
+                                                   )}
+                                                </dd>
+                                             </div>
+                                          </dl>
+                                       </HoverCardContent>
+                                    </HoverCard>
                                  </TableCell>
                                  <TableCell>
                                     <StatusBadge active={active} />

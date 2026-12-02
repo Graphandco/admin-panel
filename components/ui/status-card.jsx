@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 const COLOR_STYLES = {
    white: "text-white p-2 bg-white/10 border border-white/20 rounded-md",
-   green: "text-green-500 p-2 bg-green-500/10 border border-green-500/20 rounded-md",
+   green: "text-status-ok p-2 bg-status-ok/10 border border-status-ok/20 rounded-md",
    amber: "text-amber-500 p-2 bg-amber-500/10 border border-amber-500/20 rounded-md",
    sky: "text-sky-500 p-2 bg-sky-500/10 border border-sky-500/20 rounded-md",
    red: "text-red-500 p-2 bg-red-500/10 border border-red-500/20 rounded-md",

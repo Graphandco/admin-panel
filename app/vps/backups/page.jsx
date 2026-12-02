@@ -258,7 +258,7 @@ function SnapshotExplorer({ snapshot, open, onOpenChange }) {
                           className={cn(
                             "size-4 shrink-0",
                             isMysql
-                              ? "text-emerald-400"
+                              ? "text-status-ok"
                               : "text-muted-foreground",
                           )}
                         />
@@ -450,7 +450,7 @@ export default function BackupsPage() {
                           </span>
                         ))}
                       {s.total_size && (
-                        <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-medium">
+                        <span className="text-xs px-2 py-0.5 rounded bg-status-ok/20 text-status-ok font-medium">
                           {s.total_size}
                         </span>
                       )}

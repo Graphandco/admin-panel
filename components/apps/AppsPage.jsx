@@ -4,21 +4,10 @@ import { useState } from "react";
 import { useCachedSWR } from "@/hooks/use-cached-swr";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import {
-   Attachment,
-   AttachmentAction,
-   AttachmentActions,
-   AttachmentContent,
-   AttachmentMedia,
-   AttachmentTitle,
-   AttachmentTrigger,
-} from "@/components/ui/attachment";
-import {
-   DropdownMenu,
-   DropdownMenuContent,
-   DropdownMenuItem,
-   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import ExpandableProfileCard from "@/components/watermelon/expandable-profile-card";
+import { MorphingButton } from "@/components/watermelon/morphing-button";
+import { Spinner } from "@/components/watermelon/spinner";
+import { Alert, AlertDescription, AlertTitle } from "@/components/watermelon/alert";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -34,7 +23,6 @@ import { toast } from "sonner";
 import {
    LayoutGridIcon,
    Loader2Icon,
-   MoreVerticalIcon,
    PencilIcon,
    PlusIcon,
    Trash2Icon,
@@ -46,60 +34,45 @@ const emptyForm = { name: "", image: "", url: "", sort_order: "0" };
 
 function AppCard({ app, onEdit, onDelete }) {
    return (
-      <Attachment
-         orientation="vertical"
-         className="mx-auto w-auto items-center border-border/50 hover:border-muted-foreground/30 has-[>a,>button]:hover:bg-card has-data-[slot=attachment-content]:!w-auto"
-      >
-         <AttachmentMedia
-            variant="image"
-            className="aspect-auto! h-auto w-auto bg-transparent p-2 [&_img]:aspect-auto! [&_img]:h-auto [&_img]:w-auto [&_img]:max-w-full [&_img]:rounded-md [&_img]:object-contain"
-         >
-            <img src={app.image} alt={app.name} />
-         </AttachmentMedia>
-         <AttachmentContent className="w-auto px-3 pb-3 text-center">
-            <AttachmentTitle className="text-[0.9rem] text-muted-foreground">
-               {app.name}
-            </AttachmentTitle>
-         </AttachmentContent>
-         <AttachmentActions>
-            <DropdownMenu>
-               <DropdownMenuTrigger
-                  render={
-                     <AttachmentAction
-                        aria-label={`Actions pour ${app.name}`}
-                        size="icon-sm"
-                        className="bg-black/40 text-white hover:bg-black/60 hover:text-white"
-                     />
-                  }
-               >
-                  <MoreVerticalIcon className="size-4" />
-               </DropdownMenuTrigger>
-               <DropdownMenuContent align="end">
-                  <DropdownMenuItem onClick={() => onEdit(app)}>
+      <ExpandableProfileCard
+         className="h-44 w-full"
+         imgClassName="object-contain bg-muted/40 p-4"
+         imageSrc={app.image}
+         title={app.name}
+         subtitle="Application"
+         content={
+            <div className="flex flex-col gap-4">
+               <p className="text-sm break-all">
+                  <a
+                     href={app.url}
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     className="text-primary hover:underline"
+                  >
+                     {app.url}
+                  </a>
+               </p>
+               <div className="flex flex-wrap gap-2">
+                  <Button
+                     size="sm"
+                     variant="outline"
+                     onClick={() => onEdit(app)}
+                  >
                      <PencilIcon className="size-4" />
                      Modifier
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
+                  </Button>
+                  <Button
+                     size="sm"
                      variant="destructive"
                      onClick={() => onDelete(app)}
                   >
                      <Trash2Icon className="size-4" />
                      Supprimer
-                  </DropdownMenuItem>
-               </DropdownMenuContent>
-            </DropdownMenu>
-         </AttachmentActions>
-         <AttachmentTrigger
-            render={
-               <a
-                  href={app.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Ouvrir ${app.name}`}
-               />
-            }
-         />
-      </Attachment>
+                  </Button>
+               </div>
+            </div>
+         }
+      />
    );
 }
 
@@ -193,10 +166,18 @@ export default function AppsPage() {
                </p>
             </div>
             <div className="flex items-center gap-2">
-               <Button size="sm" onClick={openCreate}>
-                  <PlusIcon className="size-4" />
-                  Ajouter
-               </Button>
+               <MorphingButton
+                  buttonText="Ajouter"
+                  submitText="Créer"
+                  placeholder="Nom de l’app…"
+                  inputType="text"
+                  icon={<PlusIcon className="size-4" />}
+                  onSubmit={(name) => {
+                     setEditing(null);
+                     setForm({ ...emptyForm, name });
+                     setDialogOpen(true);
+                  }}
+               />
                <RefreshButton
                   onClick={() => mutate()}
                   loading={isLoading || isValidating}
@@ -205,16 +186,15 @@ export default function AppsPage() {
          </header>
 
          {error ? (
-            <Card>
-               <CardContent className="py-6 text-destructive text-sm">
-                  {error}
-               </CardContent>
-            </Card>
+            <Alert variant="destructive">
+               <AlertTitle>Erreur de chargement</AlertTitle>
+               <AlertDescription>{error}</AlertDescription>
+            </Alert>
          ) : null}
 
          {isLoading && apps.length === 0 ? (
             <div className="flex justify-center py-16">
-               <Loader2Icon className="size-8 animate-spin text-muted-foreground" />
+               <Spinner size="xl" className="text-primary" />
             </div>
          ) : apps.length === 0 ? (
             <Card>

@@ -173,7 +173,7 @@ export default function CaddyDashboardPage() {
             <div
                className={`mb-4 rounded-md border p-3 text-sm ${
                   validateResult.valid
-                     ? "border-green-500/50 bg-green-500/10 text-green-100"
+                     ? "border-status-ok/50 bg-status-ok/10 text-status-ok"
                      : "border-amber-500/50 bg-amber-500/10 text-amber-100"
                }`}
                role="status"
@@ -212,7 +212,7 @@ export default function CaddyDashboardPage() {
                   <p>
                      <span className="text-foreground/80">Statut :</span>{" "}
                      {admin?.ok ? (
-                        <span className="text-green-500">joignable</span>
+                        <span className="text-status-ok">joignable</span>
                      ) : (
                         <span className="text-amber-500">indisponible</span>
                      )}

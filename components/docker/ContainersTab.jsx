@@ -19,6 +19,8 @@ import {
    TableRow,
 } from "@/components/ui/table";
 import { Card, CardContent } from "@/components/ui/card";
+import { ContinuousTabs } from "@/components/watermelon/continuous-tabs";
+import { Spinner } from "@/components/watermelon/spinner";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/confirm-dialog";
@@ -112,7 +114,7 @@ function StatusBadge({ state }) {
          className={cn(
             "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium",
             isRunning
-               ? "bg-green-500/20 text-green-600 dark:text-green-400"
+               ? "bg-status-ok/20 text-status-ok"
                : "bg-slate-500/20 text-slate-600 dark:text-slate-400",
          )}
       >
@@ -222,43 +224,16 @@ export function ContainersTab({ containers = [], loading, error, onRefresh }) {
    return (
       <div className="my-6">
          <div className="flex justify-between items-center gap-3 mb-4">
-            <div className="flex gap-1">
-               <button
-                  onClick={() => setStateFilter("all")}
-                  className={cn(
-                     "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors",
-                     stateFilter === "all"
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground",
-                  )}
-               >
-                  Tous
-               </button>
-               <button
-                  onClick={() => setStateFilter("running")}
-                  className={cn(
-                     "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors",
-                     stateFilter === "running"
-                        ? "bg-green-500/20 text-green-600 dark:text-green-400"
-                        : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground",
-                  )}
-               >
-                  <CheckIcon className="size-3.5" />
-                  Actifs
-               </button>
-               <button
-                  onClick={() => setStateFilter("stopped")}
-                  className={cn(
-                     "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors",
-                     stateFilter === "stopped"
-                        ? "bg-slate-500/20 text-slate-600 dark:text-slate-400"
-                        : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground",
-                  )}
-               >
-                  <Ban className="size-3.5" />
-                  Inactifs
-               </button>
-            </div>
+            <ContinuousTabs
+               compact
+               value={stateFilter}
+               onChange={setStateFilter}
+               tabs={[
+                  { id: "all", label: "Tous" },
+                  { id: "running", label: "Actifs" },
+                  { id: "stopped", label: "Inactifs" },
+               ]}
+            />
             <div className="relative w-full max-w-xs">
                <SearchIcon className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
                <Input
@@ -291,7 +266,7 @@ export function ContainersTab({ containers = [], loading, error, onRefresh }) {
                      {loading ? (
                         <TableRow>
                            <TableCell colSpan={6} className="text-center py-8">
-                              <Loader2Icon className="size-6 animate-spin mx-auto text-muted-foreground" />
+                              <Spinner size="lg" className="mx-auto text-primary" />
                            </TableCell>
                         </TableRow>
                      ) : filteredContainers.length === 0 ? (

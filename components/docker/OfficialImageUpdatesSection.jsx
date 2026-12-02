@@ -197,7 +197,7 @@ export function OfficialImageUpdatesSection() {
                                        ) : (
                                           <Badge
                                              variant="outline"
-                                             className="text-green-400 border-green-500/40"
+                                             className="text-status-ok border-status-ok/40"
                                           >
                                              <CheckCircle2Icon className="size-3 mr-1" />
                                              À jour

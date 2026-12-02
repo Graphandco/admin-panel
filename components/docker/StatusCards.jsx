@@ -1,13 +1,8 @@
 "use client";
 
-import {
-   Card,
-   CardContent,
-   CardHeader,
-   CardTitle,
-} from "@/components/ui/card";
+import { WigglingCards } from "@/components/watermelon/wiggling-cards";
 import { PruneBuildCacheButton } from "@/components/docker/PruneBuildCacheButton";
-import { cn } from "@/lib/utils";
+import { Container, PlayIcon, SquareIcon, HardDriveIcon } from "lucide-react";
 
 export function StatusCards({
    total = 0,
@@ -17,85 +12,57 @@ export function StatusCards({
    onBuildCachePruned,
 }) {
    const cacheLabel = buildCacheSize || "—";
+   const runningPct = total > 0 ? Math.round((running / total) * 100) : 0;
+   const stoppedPct = total > 0 ? Math.round((stopped / total) * 100) : 0;
+
+   const cards = [
+      {
+         id: 0,
+         icon: Container,
+         percentage: `${running} actifs`,
+         value: String(total),
+         label: "Containers — total",
+      },
+      {
+         id: 1,
+         icon: PlayIcon,
+         percentage: `${runningPct}%`,
+         value: String(running),
+         label: "En cours d’exécution",
+      },
+      {
+         id: 2,
+         icon: SquareIcon,
+         percentage: `${stoppedPct}%`,
+         value: String(stopped),
+         label: "Arrêtés",
+      },
+      {
+         id: 3,
+         icon: HardDriveIcon,
+         percentage: "safe à vider",
+         value: cacheLabel,
+         label: "Build cache Docker",
+         action: (
+            <PruneBuildCacheButton
+               size="sm"
+               variant="secondary"
+               label="Vider"
+               cacheSizeLabel={
+                  buildCacheSize && buildCacheSize !== "—" ? buildCacheSize : null
+               }
+               onDone={onBuildCachePruned}
+            />
+         ),
+      },
+   ];
 
    return (
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 mb-6">
-         <Card>
-            <CardHeader className="pb-2">
-               <CardTitle className="text-lg text-muted-foreground">
-                  Containers
-               </CardTitle>
-            </CardHeader>
-            <CardContent>
-               <p className="text-2xl font-semibold text-white tabular-nums">
-                  {total}
-               </p>
-               <p className="text-xs text-muted-foreground mt-1">Total</p>
-            </CardContent>
-         </Card>
-         <Card>
-            <CardHeader className="pb-2">
-               <CardTitle className="text-lg text-muted-foreground">
-                  En cours
-               </CardTitle>
-            </CardHeader>
-            <CardContent>
-               <p
-                  className={cn(
-                     "text-2xl font-semibold tabular-nums",
-                     running > 0 ? "text-emerald-400" : "text-white",
-                  )}
-               >
-                  {running}
-               </p>
-               <p className="text-xs text-muted-foreground mt-1">Running</p>
-            </CardContent>
-         </Card>
-         <Card>
-            <CardHeader className="pb-2">
-               <CardTitle className="text-lg text-muted-foreground">
-                  Arrêtés
-               </CardTitle>
-            </CardHeader>
-            <CardContent>
-               <p
-                  className={cn(
-                     "text-2xl font-semibold tabular-nums",
-                     stopped > 0 ? "text-amber-400" : "text-white",
-                  )}
-               >
-                  {stopped}
-               </p>
-               <p className="text-xs text-muted-foreground mt-1">Stopped</p>
-            </CardContent>
-         </Card>
-         <Card>
-            <CardHeader className="pb-2">
-               <CardTitle className="text-lg text-muted-foreground">
-                  Build cache
-               </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2">
-               <p className="text-2xl font-semibold text-white tabular-nums">
-                  {cacheLabel}
-               </p>
-               <p className="text-xs text-muted-foreground">
-                  Accélère les builds — safe à vider
-               </p>
-               <PruneBuildCacheButton
-                  size="sm"
-                  variant="secondary"
-                  label="Vider"
-                  cacheSizeLabel={
-                     buildCacheSize && buildCacheSize !== "—"
-                        ? buildCacheSize
-                        : null
-                  }
-                  onDone={onBuildCachePruned}
-                  className="w-full sm:w-auto"
-               />
-            </CardContent>
-         </Card>
+      <div className="mb-6 overflow-x-hidden">
+         <WigglingCards
+            cards={cards}
+            className="flex flex-col items-center py-2"
+         />
       </div>
    );
 }

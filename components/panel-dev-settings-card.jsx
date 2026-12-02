@@ -126,7 +126,7 @@ export function PanelDevSettingsCard() {
                               className={cn(
                                  "size-2.5 rounded-full",
                                  running
-                                    ? "bg-green-500"
+                                    ? "bg-status-ok"
                                     : "bg-muted-foreground/50",
                               )}
                               aria-hidden

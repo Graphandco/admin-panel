@@ -32,7 +32,7 @@ export function PanelDevIndicator() {
          )}
          title="Panel dev actif — ouvrir"
       >
-         <span className="size-2 shrink-0 rounded-full bg-green-500" aria-hidden />
+         <span className="size-2 shrink-0 rounded-full bg-status-ok" aria-hidden />
          <span>Dev</span>
       </Link>
    );

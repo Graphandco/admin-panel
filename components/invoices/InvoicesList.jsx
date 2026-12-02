@@ -26,6 +26,21 @@ import {
    DialogHeader,
    DialogTitle,
 } from "@/components/ui/dialog";
+import {
+   AlertDialog,
+   AlertDialogAction,
+   AlertDialogCancel,
+   AlertDialogContent,
+   AlertDialogDescription,
+   AlertDialogFooter,
+   AlertDialogHeader,
+   AlertDialogTitle,
+} from "@/components/watermelon/alert-dialog";
+import {
+   Tooltip,
+   TooltipContent,
+   TooltipTrigger,
+} from "@/components/watermelon/tooltip";
 import { Button } from "@/components/ui/button";
 import {
    Loader2Icon,
@@ -35,6 +50,7 @@ import {
    MoreHorizontalIcon,
    EyeIcon,
 } from "lucide-react";
+import { toast } from "sonner";
 import { invoicesList, invoiceDeleteWithFile } from "@/app/actions/invoices";
 
 function formatDate(str) {
@@ -70,26 +86,21 @@ export function InvoicesList() {
    const error = fetchError?.message || null;
    const [actionId, setActionId] = useState(null);
    const [previewFilename, setPreviewFilename] = useState(null);
+   const [deleteTarget, setDeleteTarget] = useState(null);
 
    async function fetchInvoices() {
       await mutate();
    }
 
-   async function handleDelete(inv) {
-      if (actionId) return;
-      if (
-         !confirm(
-            `Supprimer la facture ${inv.filename} ?\n\nLa facture sera supprimée de la base de données et le fichier PDF sera effacé.`,
-         )
-      ) {
-         return;
-      }
-      setActionId(inv.id);
+   async function handleDelete() {
+      if (!deleteTarget || actionId) return;
+      setActionId(deleteTarget.id);
       try {
-         await invoiceDeleteWithFile(inv.id);
+         await invoiceDeleteWithFile(deleteTarget.id);
+         setDeleteTarget(null);
          fetchInvoices();
       } catch (err) {
-         alert(err.message || "Erreur lors de la suppression");
+         toast.error(err.message || "Erreur lors de la suppression");
       } finally {
          setActionId(null);
       }
@@ -173,17 +184,26 @@ export function InvoicesList() {
                                  {formatCurrency(inv.total_ttc)}
                               </TableCell>
                               <TableCell className="text-center">
-                                 <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    className="size-8"
-                                    onClick={() =>
-                                       setPreviewFilename(inv.filename)
-                                    }
-                                    title="Aperçu"
-                                 >
-                                    <EyeIcon className="size-4" />
-                                 </Button>
+                                 <Tooltip>
+                                    <TooltipTrigger asChild>
+                                       <button
+                                          type="button"
+                                          className={cn(
+                                             buttonVariants({
+                                                variant: "ghost",
+                                                size: "icon",
+                                             }),
+                                             "size-8",
+                                          )}
+                                          onClick={() =>
+                                             setPreviewFilename(inv.filename)
+                                          }
+                                       >
+                                          <EyeIcon className="size-4" />
+                                       </button>
+                                    </TooltipTrigger>
+                                    <TooltipContent>Aperçu du PDF</TooltipContent>
+                                 </Tooltip>
                               </TableCell>
                               <TableCell className="text-right pe-2">
                                  <DropdownMenu>
@@ -226,7 +246,7 @@ export function InvoicesList() {
                                        <DropdownMenuSeparator />
                                        <DropdownMenuItem
                                           variant="destructive"
-                                          onClick={() => handleDelete(inv)}
+                                          onClick={() => setDeleteTarget(inv)}
                                           disabled={actionId === inv.id}
                                        >
                                           {actionId === inv.id ? (
@@ -246,6 +266,39 @@ export function InvoicesList() {
                </Table>
             </CardContent>
          </Card>
+
+         <AlertDialog
+            open={!!deleteTarget}
+            onOpenChange={(open) => !open && setDeleteTarget(null)}
+         >
+            <AlertDialogContent>
+               <AlertDialogHeader>
+                  <AlertDialogTitle>Supprimer cette facture ?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                     {deleteTarget?.filename} sera supprimée de la base de
+                     données et le fichier PDF sera effacé. Cette action est
+                     irréversible.
+                  </AlertDialogDescription>
+               </AlertDialogHeader>
+               <AlertDialogFooter>
+                  <AlertDialogCancel disabled={!!actionId}>
+                     Annuler
+                  </AlertDialogCancel>
+                  <AlertDialogAction
+                     onClick={handleDelete}
+                     disabled={!!actionId}
+                     className="bg-destructive text-white hover:bg-destructive/90"
+                  >
+                     {actionId ? (
+                        <Loader2Icon className="size-4 animate-spin" />
+                     ) : (
+                        <Trash2Icon className="size-4" />
+                     )}
+                     Supprimer
+                  </AlertDialogAction>
+               </AlertDialogFooter>
+            </AlertDialogContent>
+         </AlertDialog>
 
          <Dialog
             open={!!previewFilename}

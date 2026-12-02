@@ -9,13 +9,22 @@ import {
    CardHeader,
    CardTitle,
 } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Button, ShimmerButton, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/watermelon/radio-group";
+import { KnobSlider } from "@/components/watermelon/knob-slider";
+import {
+   Popover,
+   PopoverContent,
+   PopoverTrigger,
+} from "@/components/watermelon/popover";
 import { useSettings } from "@/components/settings-provider";
 import RefreshButton from "@/components/refresh-button";
 import { PanelDevSettingsCard } from "@/components/panel-dev-settings-card";
-import { Loader2Icon, SaveIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Loader2Icon, SaveIcon, TimerIcon } from "lucide-react";
 
 function FieldRow({ label, hint, children }) {
    return (
@@ -99,14 +108,14 @@ export default function SettingsPage() {
             </div>
             <div className="flex items-center gap-2">
                <RefreshButton onClick={reload} loading={loading} />
-               <Button onClick={onSave} disabled={saving}>
+               <ShimmerButton onClick={onSave} disabled={saving}>
                   {saving ? (
                      <Loader2Icon className="size-4 animate-spin" />
                   ) : (
                      <SaveIcon className="size-4" />
                   )}
                   Enregistrer
-               </Button>
+               </ShimmerButton>
             </div>
          </header>
 
@@ -135,14 +144,24 @@ export default function SettingsPage() {
                      label="Densité de l’interface"
                      hint="Compact réduit paddings et hauteurs de lignes."
                   >
-                     <select
-                        className="h-9 rounded-md border border-input bg-transparent px-3 text-sm"
+                     <RadioGroup
                         value={draft.uiDensity || "comfortable"}
-                        onChange={(e) => set("uiDensity", e.target.value)}
+                        onValueChange={(v) => set("uiDensity", v)}
+                        className="flex flex-row gap-4"
                      >
-                        <option value="comfortable">Confortable</option>
-                        <option value="compact">Compact</option>
-                     </select>
+                        <div className="flex items-center gap-2">
+                           <RadioGroupItem value="comfortable" id="dens-comf" />
+                           <Label htmlFor="dens-comf" className="text-sm cursor-pointer">
+                              Confortable
+                           </Label>
+                        </div>
+                        <div className="flex items-center gap-2">
+                           <RadioGroupItem value="compact" id="dens-comp" />
+                           <Label htmlFor="dens-comp" className="text-sm cursor-pointer">
+                              Compact
+                           </Label>
+                        </div>
+                     </RadioGroup>
                   </FieldRow>
                   <FieldRow
                      label="Auto-refresh"
@@ -154,13 +173,55 @@ export default function SettingsPage() {
                      />
                   </FieldRow>
                   <FieldRow label="Intervalle auto-refresh" hint="Minimum 15 s.">
-                     <NumberInput
-                        value={draft.autoRefreshSeconds}
-                        min={15}
-                        max={600}
-                        suffix="s"
-                        onChange={(v) => set("autoRefreshSeconds", v)}
-                     />
+                     <div className="flex items-center gap-2">
+                        <NumberInput
+                           value={draft.autoRefreshSeconds}
+                           min={15}
+                           max={600}
+                           suffix="s"
+                           onChange={(v) => set("autoRefreshSeconds", v)}
+                        />
+                        <Popover>
+                           <PopoverTrigger asChild>
+                              <button
+                                 type="button"
+                                 title="Préréglages d’intervalle"
+                                 className={cn(
+                                    buttonVariants({
+                                       variant: "outline",
+                                       size: "icon-sm",
+                                    }),
+                                 )}
+                              >
+                                 <TimerIcon className="size-3.5" />
+                              </button>
+                           </PopoverTrigger>
+                           <PopoverContent align="end" className="w-60">
+                              <p className="text-xs font-medium text-muted-foreground mb-2">
+                                 Préréglages
+                              </p>
+                              <div className="grid grid-cols-3 gap-2">
+                                 {[15, 30, 60, 120, 300, 600].map((s) => (
+                                    <Button
+                                       key={s}
+                                       type="button"
+                                       size="xs"
+                                       variant={
+                                          draft.autoRefreshSeconds === s
+                                             ? "default"
+                                             : "outline"
+                                       }
+                                       onClick={() =>
+                                          set("autoRefreshSeconds", s)
+                                       }
+                                    >
+                                       {s < 60 ? `${s} s` : `${s / 60} min`}
+                                    </Button>
+                                 ))}
+                              </div>
+                           </PopoverContent>
+                        </Popover>
+                     </div>
                   </FieldRow>
                </CardContent>
             </Card>
@@ -170,14 +231,22 @@ export default function SettingsPage() {
                   <CardTitle className="text-base text-primary">Alertes VPS</CardTitle>
                </CardHeader>
                <CardContent>
-                  <FieldRow label="Seuil CPU" hint="Alerte Telegram si ≥ ce %.">
-                     <NumberInput
-                        value={draft.vpsAlertCpuPercent}
-                        min={50}
-                        max={100}
-                        suffix="%"
-                        onChange={(v) => set("vpsAlertCpuPercent", v)}
-                     />
+                  <FieldRow
+                     label="Seuil CPU"
+                     hint="Alerte Telegram si ≥ ce % (cadran)."
+                  >
+                     <div className="flex items-center gap-3">
+                        <KnobSlider
+                           value={draft.vpsAlertCpuPercent ?? 90}
+                           onChange={(v) => set("vpsAlertCpuPercent", v)}
+                           min={50}
+                           max={100}
+                           size={104}
+                        />
+                        <span className="text-xs text-muted-foreground inline-block min-w-10 text-left">
+                           %
+                        </span>
+                     </div>
                   </FieldRow>
                   <FieldRow label="Seuil RAM">
                      <NumberInput

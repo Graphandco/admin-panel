@@ -98,7 +98,7 @@ export default function PluginsCard() {
                </Link>
             ) : (
                total > 0 && (
-                  <span className="flex items-center gap-1.5 text-green-600 dark:text-green-400 text-xs md:text-sm">
+                  <span className="flex items-center gap-1.5 text-status-ok text-xs md:text-sm">
                      <CheckCircle2Icon className="size-3.5 md:size-4 shrink-0" />
                      Toutes à jour
                   </span>

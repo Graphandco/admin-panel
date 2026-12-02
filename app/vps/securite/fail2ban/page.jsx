@@ -16,6 +16,7 @@ import {
    AlertDialogHeader,
    AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { StatusIndicator } from "@/components/watermelon/status-indicator";
 import {
    getFail2banStatus,
    getSshStatus,
@@ -38,7 +39,7 @@ function formatDate(iso) {
 
 function StatusIcon({ ok }) {
    return ok ? (
-      <CheckCircle2Icon className="size-4 text-green-500 shrink-0" />
+      <CheckCircle2Icon className="size-4 text-status-ok shrink-0" />
    ) : (
       <XCircleIcon className="size-4 text-amber-500 shrink-0" />
    );
@@ -143,11 +144,10 @@ export default function Fail2banPage() {
                         </CardTitle>
                      </CardHeader>
                      <CardContent>
-                        <Badge
-                           variant={data.running ? "default" : "destructive"}
-                        >
-                           {data.running ? "Actif" : "Inactif"}
-                        </Badge>
+                        <StatusIndicator
+                           state={data.running ? "active" : "idle"}
+                           label={data.running ? "Actif" : "Inactif"}
+                        />
                         {!data.installed && (
                            <p className="text-xs text-muted-foreground mt-2">
                               Fail2Ban non détecté
@@ -220,13 +220,11 @@ export default function Fail2banPage() {
                                     {j.name}
                                  </td>
                                  <td className="py-2.5 pr-3">
-                                    <Badge
-                                       variant={
-                                          j.enabled ? "default" : "outline"
-                                       }
-                                    >
-                                       {j.enabled ? "enabled" : "disabled"}
-                                    </Badge>
+                                    <StatusIndicator
+                                       size="sm"
+                                       state={j.enabled ? "active" : "idle"}
+                                       label={j.enabled ? "enabled" : "disabled"}
+                                    />
                                  </td>
                                  <td className="py-2.5 pr-3 tabular-nums">
                                     {j.port || "—"}
@@ -379,15 +377,14 @@ export default function Fail2banPage() {
                                  </CardTitle>
                               </CardHeader>
                               <CardContent>
-                                 <Badge
-                                    variant={
-                                       ssh.running ? "default" : "destructive"
+                                 <StatusIndicator
+                                    state={ssh.running ? "active" : "down"}
+                                    label={
+                                       ssh.running
+                                          ? "sshd actif"
+                                          : "sshd inactif"
                                     }
-                                 >
-                                    {ssh.running
-                                       ? "sshd actif"
-                                       : "sshd inactif"}
-                                 </Badge>
+                                 />
                               </CardContent>
                            </Card>
                            <Card>
