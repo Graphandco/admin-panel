@@ -246,8 +246,8 @@ export default function AppsPage() {
                   </DialogHeader>
                   <div className="grid gap-4 py-4">
                      <div className="grid gap-2">
-                        <Label htmlFor="app-name">Nom</Label>
                         <Input
+                           label="Nom"
                            id="app-name"
                            value={form.name}
                            onChange={(e) =>
@@ -258,8 +258,8 @@ export default function AppsPage() {
                         />
                      </div>
                      <div className="grid gap-2">
-                        <Label htmlFor="app-image">Image</Label>
                         <Input
+                           label="Image"
                            id="app-image"
                            value={form.image}
                            onChange={(e) =>
@@ -274,8 +274,8 @@ export default function AppsPage() {
                         </p>
                      </div>
                      <div className="grid gap-2">
-                        <Label htmlFor="app-url">Lien</Label>
                         <Input
+                           label="Lien"
                            id="app-url"
                            type="url"
                            value={form.url}
@@ -287,8 +287,8 @@ export default function AppsPage() {
                         />
                      </div>
                      <div className="grid gap-2">
-                        <Label htmlFor="app-sort">Ordre</Label>
                         <Input
+                           label="Ordre"
                            id="app-sort"
                            type="number"
                            value={form.sort_order}

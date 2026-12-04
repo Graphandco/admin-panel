@@ -309,8 +309,8 @@ export function QuoteGenerator() {
                      </Select>
                   </div>
                   <div className="space-y-2">
-                     <Label htmlFor="quoteNumber">N° de devis *</Label>
                      <Input
+                        label="N° de devis *"
                         id="quoteNumber"
                         value={quoteNumber}
                         onChange={(e) => setQuoteNumber(e.target.value)}
@@ -318,8 +318,8 @@ export function QuoteGenerator() {
                      />
                   </div>
                   <div className="space-y-2">
-                     <Label htmlFor="quoteDate">Date</Label>
                      <Input
+                        label="Date"
                         id="quoteDate"
                         type="date"
                         value={quoteDate}

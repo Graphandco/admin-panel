@@ -307,8 +307,8 @@ export function InvoiceGenerator() {
                      </Select>
                   </div>
                   <div className="space-y-2">
-                     <Label htmlFor="invoiceNumber">N° de facture *</Label>
                      <Input
+                        label="N° de facture *"
                         id="invoiceNumber"
                         value={invoiceNumber}
                         onChange={(e) => setInvoiceNumber(e.target.value)}
@@ -316,8 +316,8 @@ export function InvoiceGenerator() {
                      />
                   </div>
                   <div className="space-y-2">
-                     <Label htmlFor="invoiceDate">Date</Label>
                      <Input
+                        label="Date"
                         id="invoiceDate"
                         type="date"
                         value={invoiceDate}

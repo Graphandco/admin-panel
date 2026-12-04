@@ -100,8 +100,8 @@ export default function SiteForm() {
                      </Select>
                   </div>
                   <div className="space-y-2">
-                     <Label htmlFor="address">Adresse (URL) *</Label>
                      <Input
+                        label="Adresse (URL) *"
                         id="address"
                         type="url"
                         value={form.address}
@@ -113,8 +113,8 @@ export default function SiteForm() {
                      />
                   </div>
                   <div className="space-y-2 sm:col-span-2">
-                     <Label htmlFor="backoffice">Backoffice</Label>
                      <Input
+                        label="Backoffice"
                         id="backoffice"
                         value={form.backoffice}
                         onChange={(e) =>

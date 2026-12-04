@@ -63,8 +63,8 @@ export function ClientForm({ client, mode, onSubmit, onCancel, saving }) {
       <form onSubmit={handleSubmit} className="space-y-3">
          <div className="grid grid-cols-2 gap-x-4 gap-y-3">
             <div className="grid gap-2">
-               <Label htmlFor="name">Nom *</Label>
                <Input
+                  label="Nom *"
                   id="name"
                   value={form.name}
                   onChange={(e) =>
@@ -74,8 +74,8 @@ export function ClientForm({ client, mode, onSubmit, onCancel, saving }) {
                />
             </div>
             <div className="grid gap-2">
-               <Label htmlFor="company">Entreprise</Label>
                <Input
+                  label="Entreprise"
                   id="company"
                   value={form.company}
                   onChange={(e) =>
@@ -84,8 +84,8 @@ export function ClientForm({ client, mode, onSubmit, onCancel, saving }) {
                />
             </div>
             <div className="grid gap-2">
-               <Label htmlFor="email">Email</Label>
                <Input
+                  label="Email"
                   id="email"
                   type="email"
                   value={form.email}
@@ -95,8 +95,8 @@ export function ClientForm({ client, mode, onSubmit, onCancel, saving }) {
                />
             </div>
             <div className="grid gap-2">
-               <Label htmlFor="website">Site web</Label>
                <Input
+                  label="Site web"
                   id="website"
                   type="url"
                   value={form.website}
@@ -106,8 +106,8 @@ export function ClientForm({ client, mode, onSubmit, onCancel, saving }) {
                />
             </div>
             <div className="grid gap-2">
-               <Label htmlFor="phone">Téléphone</Label>
                <Input
+                  label="Téléphone"
                   id="phone"
                   value={form.phone}
                   onChange={(e) =>
@@ -124,8 +124,8 @@ export function ClientForm({ client, mode, onSubmit, onCancel, saving }) {
                />
             </div>
             <div className="grid gap-2 col-span-2">
-               <Label htmlFor="adresse">Adresse</Label>
                <Input
+                  label="Adresse"
                   id="adresse"
                   value={form.adresse}
                   onChange={(e) =>
@@ -134,8 +134,8 @@ export function ClientForm({ client, mode, onSubmit, onCancel, saving }) {
                />
             </div>
             <div className="grid gap-2">
-               <Label htmlFor="post_code">Code postal</Label>
                <Input
+                  label="Code postal"
                   id="post_code"
                   value={form.post_code}
                   onChange={(e) =>
@@ -144,8 +144,8 @@ export function ClientForm({ client, mode, onSubmit, onCancel, saving }) {
                />
             </div>
             <div className="grid gap-2">
-               <Label htmlFor="city">Ville</Label>
                <Input
+                  label="Ville"
                   id="city"
                   value={form.city}
                   onChange={(e) =>
@@ -154,8 +154,8 @@ export function ClientForm({ client, mode, onSubmit, onCancel, saving }) {
                />
             </div>
             <div className="grid gap-2">
-               <Label htmlFor="annual_cost">Coût annuel</Label>
                <Input
+                  label="Coût annuel"
                   id="annual_cost"
                   type="number"
                   step="0.01"
@@ -166,8 +166,8 @@ export function ClientForm({ client, mode, onSubmit, onCancel, saving }) {
                />
             </div>
             <div className="grid gap-2">
-               <Label htmlFor="creation_cost">Coût de création</Label>
                <Input
+                  label="Coût de création"
                   id="creation_cost"
                   type="number"
                   step="0.01"

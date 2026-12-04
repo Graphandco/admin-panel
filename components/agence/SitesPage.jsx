@@ -573,8 +573,8 @@ export default function SitesPage() {
                </DialogHeader>
                <div className="space-y-4 pt-2">
                   <div className="space-y-2">
-                     <Label htmlFor="edit-address">Adresse du site</Label>
                      <Input
+                        label="Adresse du site"
                         id="edit-address"
                         value={editForm.address}
                         onChange={(e) =>
@@ -587,8 +587,8 @@ export default function SitesPage() {
                      />
                   </div>
                   <div className="space-y-2">
-                     <Label htmlFor="edit-backoffice">Backoffice</Label>
                      <Input
+                        label="Backoffice"
                         id="edit-backoffice"
                         value={editForm.backoffice}
                         onChange={(e) =>

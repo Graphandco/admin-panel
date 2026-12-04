@@ -231,10 +231,8 @@ export function ContractGenerator() {
                </h2>
                <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
-                     <Label htmlFor="nom_societe">
-                        Nom de la société (Client)
-                     </Label>
                      <Input
+                        label="Nom de la société (Client)"
                         id="nom_societe"
                         name="nom_societe"
                         value={data.nom_societe}
@@ -243,8 +241,8 @@ export function ContractGenerator() {
                      />
                   </div>
                   <div className="space-y-2">
-                     <Label htmlFor="nom_client">Représentant (Client)</Label>
                      <Input
+                        label="Représentant (Client)"
                         id="nom_client"
                         name="nom_client"
                         value={data.nom_client}
@@ -253,8 +251,8 @@ export function ContractGenerator() {
                      />
                   </div>
                   <div className="space-y-2 sm:col-span-2">
-                     <Label htmlFor="adresse">Adresse</Label>
                      <Input
+                        label="Adresse"
                         id="adresse"
                         name="adresse"
                         value={data.adresse}
@@ -263,8 +261,8 @@ export function ContractGenerator() {
                      />
                   </div>
                   <div className="space-y-2">
-                     <Label htmlFor="email">Email</Label>
                      <Input
+                        label="Email"
                         id="email"
                         name="email"
                         type="email"
@@ -274,10 +272,8 @@ export function ContractGenerator() {
                      />
                   </div>
                   <div className="space-y-2">
-                     <Label htmlFor="nom_de_domaine">
-                        Nom de domaine principal
-                     </Label>
                      <Input
+                        label="Nom de domaine principal"
                         id="nom_de_domaine"
                         name="nom_de_domaine"
                         value={data.nom_de_domaine}
@@ -286,10 +282,8 @@ export function ContractGenerator() {
                      />
                   </div>
                   <div className="space-y-2">
-                     <Label htmlFor="domaines_redirection">
-                        Domaines de redirection (optionnel)
-                     </Label>
                      <Input
+                        label="Domaines de redirection (optionnel)"
                         id="domaines_redirection"
                         name="domaines_redirection"
                         value={data.domaines_redirection}
@@ -298,8 +292,8 @@ export function ContractGenerator() {
                      />
                   </div>
                   <div className="space-y-2">
-                     <Label htmlFor="prix_realisation">Prix création</Label>
                      <Input
+                        label="Prix création"
                         id="prix_realisation"
                         name="prix_realisation"
                         value={data.prix_realisation}
@@ -308,10 +302,8 @@ export function ContractGenerator() {
                      />
                   </div>
                   <div className="space-y-2">
-                     <Label htmlFor="prix_annuel">
-                        Prix maintenance annuel
-                     </Label>
                      <Input
+                        label="Prix maintenance annuel"
                         id="prix_annuel"
                         name="prix_annuel"
                         value={data.prix_annuel}
@@ -320,8 +312,8 @@ export function ContractGenerator() {
                      />
                   </div>
                   <div className="space-y-2">
-                     <Label htmlFor="lieu">Lieu de signature</Label>
                      <Input
+                        label="Lieu de signature"
                         id="lieu"
                         name="lieu"
                         value={data.lieu}
@@ -330,8 +322,8 @@ export function ContractGenerator() {
                      />
                   </div>
                   <div className="space-y-2">
-                     <Label htmlFor="date">Date de signature</Label>
                      <Input
+                        label="Date de signature"
                         id="date"
                         name="date"
                         value={data.date}

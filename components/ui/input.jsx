@@ -2,8 +2,21 @@ import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
 
 import { cn } from "@/lib/utils"
+import { FloatingInput } from "@/components/watermelon/floating-input"
 
-function Input({ className, type, ...props }) {
+// Types où un label flottant n'a pas de sens (cases, fichiers, curseurs…).
+const NON_FLOATING_TYPES = new Set(["checkbox", "radio", "file", "range", "hidden", "color"])
+
+function Input({ className, type, label, placeholder, ...props }) {
+  // Label flottant Watermelon : via `label`, ou via `placeholder` (le texte devient
+  // le label). Exclu : sidebar (`data-sidebar`) et types sans texte.
+  const floatingLabel =
+    label ??
+    (placeholder && !props["data-sidebar"] && !NON_FLOATING_TYPES.has(type) ? placeholder : undefined)
+  if (floatingLabel) {
+    return <FloatingInput label={floatingLabel} type={type} className={className} {...props} />
+  }
+  if (placeholder) props.placeholder = placeholder
   return (
     <InputPrimitive
       type={type}
